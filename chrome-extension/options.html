@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WSP Extension Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="locales.js"></script>
+    <style>
+      body {
+        padding: 2rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .container {
+        background: white;
+        border-radius: 0.5rem;
+        padding: 2rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      }
+      .section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .section:last-child {
+        border-bottom: none;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 0.5rem;
+      }
+      input[type="text"],
+      input[type="url"],
+      input[type="password"],
+      input[type="number"] {
+        width: 100%;
+        padding: 0.625rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        transition: border-color 0.15s;
+      }
+      input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .help-text {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+      }
+      .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      input[type="checkbox"] {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+      }
+      .radio-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .radio-wrapper:hover {
+        border-color: #2563eb;
+        background-color: #f0f9ff;
+      }
+      .radio-wrapper input[type="radio"] {
+        cursor: pointer;
+      }
+      .radio-wrapper input[type="radio"]:checked + span {
+        font-weight: 600;
+        color: #2563eb;
+      }
+      .radio-wrapper:has(input[type="radio"]:checked) {
+        border-color: #2563eb;
+        background-color: #eff6ff;
+      }
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+        padding: 0.625rem 1.5rem;
+        border-radius: 0.375rem;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+      .btn-secondary {
+        background: #6b7280;
+        color: white;
+        padding: 0.625rem 1.5rem;
+        border-radius: 0.375rem;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-secondary:hover {
+        background: #4b5563;
+      }
+      .status-message {
+        padding: 1rem;
+        border-radius: 0.375rem;
+        margin-bottom: 1rem;
+        display: none;
+      }
+      .status-message.show {
+        display: block;
+      }
+      .status-success {
+        background: #dcfce7;
+        border: 1px solid #86efac;
+        color: #15803d;
+      }
+      .status-error {
+        background: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+      }
+      /* Enhanced Header Styles */
+      .header-gradient {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      }
+      .header-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(
+            circle at 20% 50%,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 255, 255, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 20%,
+            rgba(255, 255, 255, 0.08) 0%,
+            transparent 50%
+          );
+        opacity: 0.6;
+      }
+      .header-content {
+        position: relative;
+        z-index: 1;
+        padding: 2rem 2.5rem;
+      }
+      .icon-wrapper {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+      .icon-wrapper:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .version-badge {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .text-3xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+      }
+      .tracking-tight {
+        letter-spacing: -0.025em;
+      }
+      .w-10 {
+        width: 2.5rem;
+      }
+      .h-10 {
+        height: 2.5rem;
+      }
+      .gap-4 {
+        gap: 1rem;
+      }
+      .overflow-hidden {
+        overflow: hidden;
+      }
+      .mb-6 {
+        margin-bottom: 1.5rem;
+      }
+      .mb-1 {
+        margin-bottom: 0.25rem;
+      }
+      .mb-12 {
+        margin-bottom: 3rem;
+      }
+      /* Health Status Styles - Compact */
+      .health-status-wrapper {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        padding: 0.75rem;
+      }
+      .health-status-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+      .health-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.375rem 0.5rem;
+        background: white;
+        border-radius: 0.25rem;
+        transition: background-color 0.15s;
+      }
+      .health-item:hover {
+        background: #f3f4f6;
+      }
+      .health-item-left {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        flex: 1;
+      }
+      .health-indicator {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .health-indicator.healthy {
+        background-color: #22c55e;
+      }
+      .health-indicator.healthy::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: #22c55e;
+        animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+      .health-indicator.unhealthy {
+        background-color: #eab308;
+      }
+      .health-indicator.error {
+        background-color: #ef4444;
+      }
+      @keyframes ping {
+        75%,
+        100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+      .health-name {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #374151;
+        white-space: nowrap;
+      }
+      .health-item-right {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        flex-shrink: 0;
+      }
+      .health-meta {
+        font-size: 0.625rem;
+        color: #9ca3af;
+        white-space: nowrap;
+      }
+      .health-check {
+        font-size: 0.625rem;
+        font-weight: 600;
+      }
+      .health-check.healthy {
+        color: #22c55e;
+      }
+      .health-check.unhealthy {
+        color: #eab308;
+      }
+      .health-check.error {
+        color: #ef4444;
+      }
+      .health-status-loading {
+        text-align: center;
+        padding: 1rem;
+        color: #9ca3af;
+        font-size: 0.75rem;
+        grid-column: 1 / -1;
+      }
+
+      /* RTL Support for Health Items */
+      [dir="rtl"] .health-item {
+        direction: rtl;
+      }
+      [dir="rtl"] .health-item-left {
+        order: 1;
+      }
+      [dir="rtl"] .health-item-right {
+        order: 2;
+      }
+      [dir="rtl"] .health-name {
+        text-align: right;
+      }
+      [dir="rtl"] .health-meta {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div
+        class="header-gradient text-white -m-8 mb-12 rounded-t-lg overflow-hidden"
+      >
+        <div class="header-pattern"></div>
+        <div class="header-content">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-4">
+              <div class="icon-wrapper">
+                <img
+                  draggable="false"
+                  src="http://localhost:3000/icon.svg"
+                  alt="WSP"
+                  class="w-10 h-10"
+                />
+              </div>
+              <div>
+                <h1
+                  class="text-3xl font-bold tracking-tight mb-1"
+                  data-i18n="header.title"
+                >
+                  WSP Extension Settings
+                </h1>
+                <p
+                  class="text-sm opacity-90 flex items-center gap-2"
+                  data-i18n="header.subtitle"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  Configure your Web Scraping Platform extension
+                </p>
+              </div>
+            </div>
+            <div class="version-badge">
+              <span class="text-xs font-semibold" data-i18n="header.version"
+                >v1.0.0</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusMessage" class="status-message mb-4 mt-4"></div>
+
+      <form id="settingsForm">
+        <!-- API Configuration -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="api.title"
+          >
+            API Configuration
+          </h2>
+
+          <div class="form-group">
+            <label for="apiBaseUrl" data-i18n="api.baseUrl">API Base URL</label>
+            <input
+              type="url"
+              style="direction: ltr; text-align: left"
+              id="apiBaseUrl"
+              placeholder="http://localhost:8000/api/v1"
+              required
+            />
+            <p class="help-text" data-i18n="api.baseUrlHelp">
+              The base URL of your Web Scraping Platform API
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="apiKey" data-i18n="api.apiKey"
+              >API Key (Optional)</label
+            >
+            <input
+              type="password"
+              style="direction: ltr; text-align: left"
+              id="apiKey"
+              data-i18n-placeholder="api.apiKeyPlaceholder"
+              placeholder="Enter your API key"
+            />
+            <p class="help-text" data-i18n="api.apiKeyHelp">
+              If your API requires authentication, enter your API key here
+            </p>
+          </div>
+
+          <div class="form-group">
+            <button
+              type="button"
+              id="testConnection"
+              class="btn-secondary"
+              data-i18n="api.testConnection"
+            >
+              Test Connection
+            </button>
+            <span
+              id="connectionResult"
+              class="help-text"
+              style="margin-left: 1rem"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Dashboard Configuration -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="dashboard.title"
+          >
+            Dashboard
+          </h2>
+
+          <div class="form-group">
+            <label for="dashboardUrl" data-i18n="dashboard.url"
+              >Dashboard URL</label
+            >
+            <input
+              type="url"
+              style="direction: ltr; text-align: left"
+              id="dashboardUrl"
+              placeholder="http://localhost:3000"
+            />
+            <p class="help-text" data-i18n="dashboard.urlHelp">
+              The URL of your Web Scraping Platform dashboard
+            </p>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="notifications.title"
+          >
+            Notifications
+          </h2>
+
+          <div class="form-group">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="enableNotifications" checked />
+              <label
+                for="enableNotifications"
+                style="margin: 0"
+                data-i18n="notifications.enable"
+                >Enable browser notifications</label
+              >
+            </div>
+            <p
+              class="help-text"
+              style="margin-left: 1.5rem"
+              data-i18n="notifications.enableHelp"
+            >
+              Get notified when tasks complete or fail
+            </p>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="notifyOnSuccess" />
+              <label
+                for="notifyOnSuccess"
+                style="margin: 0"
+                data-i18n="notifications.onSuccess"
+                >Notify on successful extraction</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="notifyOnError" checked />
+              <label
+                for="notifyOnError"
+                style="margin: 0"
+                data-i18n="notifications.onError"
+                >Notify on errors</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Appearance Settings -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="appearance.title"
+          >
+            Appearance
+          </h2>
+
+          <div class="form-group">
+            <label data-i18n="appearance.themeMode">Theme Mode</label>
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem">
+              <label class="radio-wrapper">
+                <input
+                  type="radio"
+                  name="theme"
+                  value="light"
+                  id="themeLight"
+                />
+                <span>☀️ <span data-i18n="appearance.light">Light</span></span>
+              </label>
+              <label class="radio-wrapper">
+                <input type="radio" name="theme" value="dark" id="themeDark" />
+                <span>🌙 <span data-i18n="appearance.dark">Dark</span></span>
+              </label>
+              <label class="radio-wrapper">
+                <input
+                  type="radio"
+                  name="theme"
+                  value="auto"
+                  id="themeAuto"
+                  checked
+                />
+                <span>✨ <span data-i18n="appearance.auto">Auto</span></span>
+              </label>
+            </div>
+            <p class="help-text" data-i18n="appearance.autoHelp">
+              Auto mode follows your system preferences
+            </p>
+          </div>
+        </div>
+
+        <!-- Language Settings -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="language.title"
+          >
+            Language
+          </h2>
+
+          <div class="form-group">
+            <label data-i18n="language.select">Select Language</label>
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem">
+              <label class="radio-wrapper">
+                <input
+                  type="radio"
+                  name="locale"
+                  value="en"
+                  id="localeEn"
+                  checked
+                />
+                <span
+                  >🇺🇸 <span data-i18n="language.english">English</span></span
+                >
+              </label>
+              <label class="radio-wrapper">
+                <input type="radio" name="locale" value="ar" id="localeAr" />
+                <span>🇪🇬 <span data-i18n="language.arabic">العربية</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extraction Settings -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="extraction.title"
+          >
+            Extraction Settings
+          </h2>
+
+          <div class="form-group">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="autoExtract" />
+              <label
+                for="autoExtract"
+                style="margin: 0"
+                data-i18n="extraction.autoExtract"
+                >Auto-extract data on page load</label
+              >
+            </div>
+            <p
+              class="help-text"
+              style="margin-left: 1.5rem"
+              data-i18n="extraction.autoExtractHelp"
+            >
+              Automatically extract product data when visiting e-commerce pages
+            </p>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="includeMetadata" checked />
+              <label
+                for="includeMetadata"
+                style="margin: 0"
+                data-i18n="extraction.includeMetadata"
+                >Include metadata in extraction</label
+              >
+            </div>
+            <p
+              class="help-text"
+              style="margin-left: 1.5rem"
+              data-i18n="extraction.includeMetadataHelp"
+            >
+              Extract additional metadata like Open Graph and Schema.org data
+            </p>
+          </div>
+        </div>
+
+        <!-- Bulk Scraping Settings -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="bulk.title"
+          >
+            Bulk Scraping Settings
+          </h2>
+
+          <div class="form-group">
+            <label for="bulkTimeout" data-i18n="bulk.timeout"
+              >Timeout (seconds)</label
+            >
+            <input
+              type="number"
+              id="bulkTimeout"
+              min="5"
+              max="300"
+              value="30"
+            />
+            <p class="help-text" data-i18n="bulk.timeoutHelp">
+              Request timeout for each URL (5-300 seconds)
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="bulkRateLimit" data-i18n="bulk.rateLimit"
+              >Rate Limit (per minute)</label
+            >
+            <input
+              type="number"
+              id="bulkRateLimit"
+              min="1"
+              max="60"
+              value="10"
+            />
+            <p class="help-text" data-i18n="bulk.rateLimitHelp">
+              Maximum requests per minute (1-60)
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="bulkMaxRetries" data-i18n="bulk.maxRetries"
+              >Max Retries</label
+            >
+            <input
+              type="number"
+              id="bulkMaxRetries"
+              min="0"
+              max="10"
+              value="2"
+            />
+            <p class="help-text" data-i18n="bulk.maxRetriesHelp">
+              Maximum retry attempts for failed URLs (0-10)
+            </p>
+          </div>
+        </div>
+
+        <!-- System Health -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="health.title"
+          >
+            System Health
+          </h2>
+          <div class="health-status-wrapper">
+            <div id="healthStatus" class="health-status-grid">
+              <div class="health-status-loading">Checking system status...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="section">
+          <h2
+            class="text-lg font-semibold text-gray-800 mb-4"
+            data-i18n="about.title"
+          >
+            About
+          </h2>
+          <div class="text-sm text-gray-600 space-y-2">
+            <p><strong data-i18n="about.version">Version:</strong> 1.0.0</p>
+            <p class="mt-4">
+              <a
+                draggable="false"
+                href="https://github.com/daniel-hbk/wsp"
+                target="_blank"
+                class="text-blue-600 hover:text-blue-800"
+                data-i18n="about.github"
+              >
+                View on GitHub
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <!-- <button type="submit" class="btn-primary" data-i18n="buttons.save">
+            Save Settings
+          </button> -->
+          <button
+            type="button"
+            id="resetBtn"
+            class="btn-secondary"
+            data-i18n="buttons.reset"
+          >
+            Reset to Defaults
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

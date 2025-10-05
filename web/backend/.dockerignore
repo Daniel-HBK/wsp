@@ -1,0 +1,43 @@
+# Dependencies
+/vendor/
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Laravel
+/storage/*.key
+/public/hot
+/public/storage
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Testing
+/.phpunit.cache
+/phpunit.xml
+/tests/
+
+# Documentation
+*.md
+!README.md
+
+# Build artifacts
+*.log
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
