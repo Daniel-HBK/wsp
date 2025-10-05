@@ -35,7 +35,7 @@ fi
 # Run database migrations (skip for queue workers)
 if [[ "$*" != *"queue:work"* ]] && [[ "$*" != *"schedule:work"* ]]; then
     echo "Running database migrations..."
-    php artisan migrate:refresh || {
+    php artisan migrate --force || {
         echo "Migration failed, but continuing... (tables may already exist)"
     }
 else
